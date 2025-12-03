@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bj0ic7pghifa5"]
+
+[ext_resource type="Script" uid="uid://blmdcu8kl0cyl" path="res://assets/items/DroppedItem.cs" id="1_otxsu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otxsu"]
+size = Vector2(32, 32)
+
+[node name="DroppedItem" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_otxsu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_otxsu")

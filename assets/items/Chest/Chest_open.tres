@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://domh7mq5t80x0"]
+
+[ext_resource type="Texture2D" uid="uid://duka0x85o45dk" path="res://Texture/Extra/TX Props with Shadow.png" id="1_dcq4g"]
+
+[resource]
+atlas = ExtResource("1_dcq4g")
+region = Rect2(96, 76, 32, 64)

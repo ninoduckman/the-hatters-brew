@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2cvm36vuxs1w"]
+
+[ext_resource type="Script" uid="uid://esip8fmnsw41" path="res://assets/items/Statue/Statue.cs" id="1_vvwks"]
+[ext_resource type="Texture2D" uid="uid://2piqe0cbj7ca" path="res://assets/items/Statue/statue.tres" id="1_xdoif"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvwks"]
+size = Vector2(32, 22)
+
+[sub_resource type="Gradient" id="Gradient_vvwks"]
+colors = PackedColorArray(0.957056, 0.741885, 0.0270406, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kek77"]
+gradient = SubResource("Gradient_vvwks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_coysb"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(2, 2, 2)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 268.47
+gravity = Vector3(0, 100, 0)
+scale_min = 1.5
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_kek77")
+
+[node name="Statue" type="StaticBody2D"]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_vvwks")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_xdoif")
+offset = Vector2(0, -21.32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_vvwks")
+
+[node name="Particles" type="GPUParticles2D" parent="."]
+position = Vector2(0, -32)
+emitting = false
+amount = 30
+lifetime = 0.65
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_coysb")

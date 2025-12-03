@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bijn17qvfvif6"]
+
+[ext_resource type="Script" uid="uid://crck8d3re2bd7" path="res://assets/items/Chest/Chest.cs" id="1_afbu1"]
+[ext_resource type="Texture2D" uid="uid://bcerfrqmm4qjv" path="res://assets/items/Chest/Chest.tres" id="1_gefk2"]
+[ext_resource type="Texture2D" uid="uid://domh7mq5t80x0" path="res://assets/items/Chest/Chest_open.tres" id="2_afbu1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tn6ta"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gefk2")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_afbu1")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43f4c"]
+size = Vector2(30, 20)
+
+[node name="Chest" type="StaticBody2D"]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_afbu1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_tn6ta")
+animation = &"closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_43f4c")
